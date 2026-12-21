@@ -1,0 +1,61 @@
+
+:root {
+    /* Core palette */
+    --color-background: #080B12;
+    --color-surface: #111827;
+    --color-surface-raised: #172235;
+    --color-surface-hover: #1D2B40;
+
+    /* Brand accents */
+    --color-primary: #A3E635;
+    --color-primary-hover: #BEF264;
+    --color-secondary: #38D9C5;
+
+    /* Typography */
+    --color-text: #F8FAFC;
+    --color-text-secondary: #94A3B8;
+    --color-text-muted: #64748B;
+
+    /* Character statuses */
+    --color-alive: #A3E635;
+    --color-dead: #FB7185;
+    --color-unknown: #FBBF24;
+
+    /* Borders and effects */
+    --color-border: rgba(148, 163, 184, 0.15);
+    --color-border-strong: rgba(148, 163, 184, 0.25);
+    --color-focus: rgba(163, 230, 53, 0.5);
+
+    /* Typography */
+    --font-heading: "Space Grotesk", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    /* Shadows */
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.22);
+    --shadow-accent: 0 8px 26px rgba(163, 230, 53, 0.12);
+
+    /* Layout */
+    --container-width: 1680px;
+
+    /* Motion */
+    --transition-fast: 180ms ease;
+    --transition-normal: 260ms ease;
+}

@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080B12">
+    <meta name="description" content="Explore the Rick and Morty multiverse through a beautifully designed, live API-powered character explorer.">
+
+    <title>Multiverse — Character Archive</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script type="module" src="js/script.js"></script>
+</head>
+
+<body>
+    <div class="site-shell">
+
+        <header class="site-header">
+            <a class="brand" href="#" aria-label="Multiverse home">
+                <span class="brand-mark">M</span>
+                <span class="brand-name">multi<span>Verse</span></span>
+            </a>
+
+            <div class="header-status">
+                <span class="status-indicator"></span>
+                <span>PUBLIC API EXPLORER</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-copy">
+                    <span class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        A JOURNEY BEYOND REALITY
+                    </span>
+
+                    <h1 id="hero-title">
+                        Every universe<br>
+                        has a <span>story.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover extraordinary characters, explore
+                        distant dimensions and uncover stories from
+                        across the Rick and Morty universe.
+                    </p>
+
+                    <a href="#archive" class="hero-cta">
+                        Explore the archive
+                        <span aria-hidden="true">↘</span>
+                    </a>
+
+                    <p class="hero-note">
+                        A live character collection powered by the Rick and Morty API.
+                    </p>
+                </div>
+
+                <div class="hero-artwork" aria-label="Rick and Morty character artwork">
+                    <div class="portal portal-one"></div>
+                    <div class="portal portal-two"></div>
+
+                    <div class="hero-character hero-character-rick">
+                        <img
+                            src="https://rickandmortyapi.com/api/character/avatar/1.jpeg"
+                            alt="Rick Sanchez"
+                            fetchpriority="high"
+                        >
+                    </div>
+
+                    <div class="hero-character hero-character-morty">
+                        <img
+                            src="https://rickandmortyapi.com/api/character/avatar/2.jpeg"
+                            alt="Morty Smith"
+                        >
+                    </div>
+
+                    <span class="artwork-label">INFINITE DIMENSIONS / 001</span>
+                </div>
+            </section>
+
+            <section class="archive-section" id="archive" aria-labelledby="archive-title">
+                <div class="archive-heading">
+                    <div>
+                        <span class="eyebrow">THE MULTIVERSE DATABASE</span>
+                        <h2 id="archive-title">Character Archive<span>.</span></h2>
+                        <p>Search the universe. Discover your next favourite character.</p>
+                    </div>
+
+                    <div class="archive-counter">
+                        <span class="counter-symbol">✳</span>
+                        <span id="resultCount">Loading collection...</span>
+                    </div>
+                </div>
+
+                <form class="search-panel" id="searchForm" novalidate>
+                    <div class="search-control search-control-main">
+                        <label for="searchInput">CHARACTER NAME</label>
+
+                        <div class="input-shell">
+                            <span class="input-icon" aria-hidden="true">⌕</span>
+                            <input
+                                id="searchInput"
+                                type="search"
+                                placeholder="Try Rick Sanchez..."
+                                maxlength="80"
+                                autocomplete="off"
+                                aria-describedby="inputMessage"
+                            >
+                        </div>
+
+                        <span class="input-message" id="inputMessage" aria-live="polite"></span>
+                    </div>
+
+                    <div class="search-control">
+                        <label for="statusFilter">CHARACTER STATUS</label>
+
+                        <select id="statusFilter">
+                            <option value="">All statuses</option>
+                            <option value="alive">Alive</option>
+                            <option value="dead">Dead</option>
+                            <option value="unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="search-actions">
+                        <button class="button button-primary" id="searchButton" type="submit">
+                            Search <span aria-hidden="true">↗</span>
+                        </button>
+
+                        <button class="button button-ghost" id="clearButton" type="button">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+
+                <div class="collection-toolbar">
+                    <span>EXPLORE CHARACTERS</span>
+                    <span class="toolbar-line"></span>
+                    <span>LIVE API RESULTS</span>
+                </div>
+
+                <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+                <div
+                    class="character-grid"
+                    id="characterGrid"
+                    aria-live="polite"
+                    aria-busy="false"
+                ></div>
+
+                <nav class="pagination" id="pagination" aria-label="Character pagination" hidden>
+                    <button class="page-button" id="previousButton" type="button">
+                        <span aria-hidden="true">←</span> Previous
+                    </button>
+
+                    <span class="page-indicator" id="pageInfo">Page 1 of 1</span>
+
+                    <button class="page-button" id="nextButton" type="button">
+                        Next <span aria-hidden="true">→</span>
+                    </button>
+                </nav>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a class="brand footer-brand" href="#">
+                <span class="brand-mark">M</span>
+                <span class="brand-name">multi<span>Verse</span></span>
+            </a>
+
+            <p>
+                Designed with curiosity. Built with Vanilla JavaScript.
+            </p>
+
+            <a
+                class="api-credit"
+                href="https://rickandmortyapi.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                DATA SOURCE: RICK AND MORTY API ↗
+            </a>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+
+/* =========================================
+   MULTIVERSE — RESPONSIVE DESIGN SYSTEM
+   Desktop | Laptop | Tablet | Mobile
+========================================= */
+
+
+/* -----------------------------------------
+   LARGE DESKTOP — 1600px and above
+----------------------------------------- */
+
+@media (min-width: 1600px) {
+
+    .character-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+}
+
+
+/* -----------------------------------------
+   STANDARD DESKTOP & LAPTOP — 1200px
+----------------------------------------- */
+
+@media (max-width: 1200px) {
+
+    .site-shell {
+        width: calc(100% - 64px);
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .search-panel {
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(160px, 0.8fr);
+    }
+
+    .search-actions {
+        grid-column: 1 / -1;
+        padding-top: 0;
+    }
+
+}
+
+
+/* -----------------------------------------
+   TABLET & SMALL LAPTOP — 900px
+----------------------------------------- */
+
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 20px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(42px, 6vw, 58px);
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* -----------------------------------------
+   SMALL TABLET — 720px
+----------------------------------------- */
+
+@media (max-width: 720px) {
+
+    .site-shell {
+        width: calc(100% - 40px);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 58px 0 55px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(48px, 9vw, 64px);
+    }
+
+    .hero-artwork {
+        min-height: 300px;
+    }
+
+    .archive-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* -----------------------------------------
+   MOBILE — 480px
+----------------------------------------- */
+
+@media (max-width: 480px) {
+
+    .site-shell {
+        width: calc(100% - 30px);
+    }
+
+    /* Header */
+
+    .site-header {
+        min-height: 70px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .header-status {
+        gap: 7px;
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding-top: 46px;
+    }
+
+    .hero-copy h1 {
+        font-size: 46px;
+        letter-spacing: -2.4px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-artwork {
+        min-height: 265px;
+    }
+
+    .hero-character-rick {
+        width: 160px;
+        height: 160px;
+    }
+
+    .hero-character-morty {
+        width: 110px;
+        height: 110px;
+        transform: translate(88px, 67px);
+    }
+
+    .portal-one {
+        width: 210px;
+        height: 210px;
+    }
+
+    .portal-two {
+        width: 250px;
+        height: 250px;
+    }
+
+    /* Archive */
+
+    .archive-section {
+        padding: 48px 0 55px;
+    }
+
+    .archive-heading h2 {
+        font-size: 30px;
+    }
+
+    /* Search */
+
+    .search-panel {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .search-actions {
+        grid-column: auto;
+        padding-top: 0;
+    }
+
+    .search-actions .button {
+        flex: 1;
+    }
+
+    /* Character cards */
+
+    .character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .character-info {
+        padding: 12px;
+    }
+
+    .character-name {
+        font-size: 13px;
+    }
+
+    .character-meta {
+        font-size: 10px;
+    }
+
+    /* Pagination */
+
+    .pagination {
+        gap: 10px;
+    }
+
+    .page-button {
+        padding: 0 10px;
+        font-size: 10px;
+    }
+
+    .page-indicator {
+        font-size: 10px;
+    }
+
+}
+
+
+/* -----------------------------------------
+   VERY SMALL MOBILE — 350px
+----------------------------------------- */
+
+@media (max-width: 350px) {
+
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .character-card {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+    }
+
+    .card-image {
+        aspect-ratio: 1;
+    }
+
+    .character-info {
+        align-self: center;
+    }
+
+    .artwork-label {
+        right: 0;
+        font-size: 8px;
+    }
+
+}
+
+
+/* -----------------------------------------
+   ACCESSIBILITY — REDUCED MOTION
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
